@@ -7,9 +7,9 @@ description: Generate and validate EndGods BGM through the maintained project CL
 
 Treat the project generator as the executable authority. Do not reconstruct its ComfyUI graph or copy model parameters into chat commands.
 
-## Read authority first
+## Select the relevant authority
 
-- `Docs/Knowledge/comfyui.md`
+- `Docs/Knowledge/comfyui.md` for local generation
 - `Docs/design/audio.md`
 - `Docs/rules/rules_assets.md` for staging and promotion gates
 - `Tools/audio/bgm_generator.py` when exact IDs, arguments, or current parameters matter
@@ -18,14 +18,8 @@ Treat the project generator as the executable authority. Do not reconstruct its 
 
 1. Confirm the request is BGM or long musical ambience. Route short transient sounds to `generate-sfx`.
 2. Inspect `Assets/Game/Audio/BGM/` and the generator list before creating or overwriting an ID. Do not overwrite a reviewed final without explicit approval.
-3. Check that ComfyUI at `http://127.0.0.1:8188`, FFmpeg, the configured ACE-Step model, and the project venv are available. Report missing dependencies; do not install packages or change models without approval.
-4. Use the maintained CLI:
-
-```powershell
-Tools/venv/Scripts/python.exe Tools/audio/bgm_generator.py --list
-Tools/venv/Scripts/python.exe Tools/audio/bgm_generator.py --dry-run
-Tools/venv/Scripts/python.exe Tools/audio/bgm_generator.py --id BGM_ID
-```
+3. Before generation, check that ComfyUI at `http://127.0.0.1:8188`, FFmpeg, the configured ACE-Step model, and the project venv are available. Report missing dependencies; do not install packages or change models without approval.
+4. When generating tracks, use the maintained [BGM CLI examples](references/bgm-cli.md).
 
 Use `--all` only when the user explicitly requests batch generation. The script owns node IDs, steps, CFG, seed behavior, silence trimming, and the current output format.
 

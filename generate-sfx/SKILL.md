@@ -7,12 +7,12 @@ description: Create and validate EndGods sound effects with licensed sources and
 
 Choose the source by sound type. Do not force every SFX through a music model.
 
-## Read authority first
+## Select the relevant authority
 
-- `Docs/design/audio.md`
-- `Docs/Knowledge/comfyui.md`
-- `Docs/rules/rules_assets.md`
-- the selected script under `Tools/audio/` when exact arguments or current IDs matter
+- Mix and QA targets → `Docs/design/audio.md`.
+- ComfyUI generation → `Docs/Knowledge/comfyui.md`.
+- Staging or promotion → `Docs/rules/rules_assets.md`.
+- Exact arguments or current IDs → the selected script under `Tools/audio/`.
 
 ## Source routing
 
@@ -24,18 +24,7 @@ Choose the source by sound type. Do not force every SFX through a music model.
 3. Never accept CC BY-NC or another noncommercial/incompatible source for the game. Record attribution for CC-BY material and update `Assets/Game/Audio/CREDITS.md` through the project workflow.
 4. Do not print, copy, or expose local service tokens. Do not install packages or change the GPU environment without approval.
 
-## Project CLI
-
-For ACE-Step ambience, use the maintained script instead of rebuilding its graph:
-
-```powershell
-Tools/venv/Scripts/python.exe Tools/audio/sfx_generator.py --list
-Tools/venv/Scripts/python.exe Tools/audio/sfx_generator.py --id SFX_ID
-```
-
-Use `--all` only for an explicitly requested batch. For recording installation or transient generation, inspect the selected script's current `--help` and project documentation before execution; do not guess flags.
-
-Keep raw candidates under `ai/Audio/SFX/`. Promote only selected, processed outputs to `Assets/Game/Audio/SFX/`.
+For local generation, check the [SFX CLI reference](references/sfx-cli.md) before running a command.
 
 ## QA gate
 
