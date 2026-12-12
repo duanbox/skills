@@ -9,14 +9,14 @@ Audit first and separate remediation from implementation. Do not edit code, docu
 
 ## Orient before judging
 
-1. Read AGENTS.md and Docs/INDEX.md.
+1. Follow the current project instructions. Use `Docs/INDEX.md` when the relevant owner is unclear.
 2. Define the requested repository, subsystem, module, time horizon, and exclusions.
 3. Read the applicable architecture, structure, testing, systemspec, and Knowledge authorities.
 4. Map entry points, ownership boundaries, dependencies, high-churn files, and large files.
-5. Inspect two or three accepted patterns before labeling a different pattern as debt.
+5. Confirm the relevant accepted pattern and show the impact of the deviation before classifying it as debt.
 6. Run existing project checks before inventing new scanners.
 
-On this Windows project, use Get-ChildItem, Select-String, and Get-Content rather than rg or grep. Use Tools/venv/Scripts/python.exe for project Python commands and do not install tools or dependencies without approval.
+Use the search and Python tools specified by the current project. Obtain explicit approval before installing tools or dependencies.
 
 ## Evidence sources
 
@@ -39,7 +39,7 @@ Assess only material findings across:
 - Project hard-rule and consistency drift
 - Type, state, async, lifecycle, and error-handling debt
 - Test quality, missing intent protection, stale diagnostics, and acceptance-matrix debt
-- Scene, Prefab, CSV, ScriptableObject, resource, and Naninovel contract drift
+- UXML, USS, Scene, Prefab, CSV, ScriptableObject, resource, and Naninovel contract drift
 - Dependency, tooling, importer, and build-pipeline debt
 - Performance and resource hygiene supported by measurements
 - Documentation and INDEX drift

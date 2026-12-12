@@ -6,7 +6,7 @@ This directory is the single global source for EndGods skills distributed by ski
 
 - skillshare CLI: machine-local; use `skillshare version` (Windows setup verified with `v0.21.8`)
 - `skillshare` skill: project-owned thin router; command syntax comes from live CLI `--help`
-- shared skills: 27
+- Shared skills follow the managed source directories below. Keep SKILL.md in UTF-8 with the opening YAML delimiter at byte zero for Codex discovery.
 - targets: antigravity, claude, codex, cursor, gemini, grok, kilocode, opencode, trae
 - target mode: copy, except grok uses merge
 - project rules and workflows are separate extras; they are not skills
@@ -51,6 +51,7 @@ Asset and media:
 - `generate-sfx`
 - `process-portrait`
 - `storyboard-to-seedance`
+- `voice-production`
 
 External tooling:
 
@@ -100,9 +101,9 @@ $py = Join-Path (Get-Location).Path 'Tools/venv/Scripts/python.exe' # Run from t
 
 Run `quick_validate.py` with `PYTHONUTF8=1` on Windows. Treat only the compatibility names above as documented validator exceptions.
 
-The installed Skillshare CLI and the project-owned `skillshare` router have independent update paths. Use `skillshare upgrade --cli --force` for the CLI, re-read the upgraded command help, and adjust this source's thin router only if the live command contract changed. Never run bare `skillshare upgrade` or `skillshare upgrade --skill` against this source because they can overwrite the router with the built-in skill; evaluate useful upstream mechanisms separately and absorb only the needed delta before validating and syncing.
+The project owns the `skillshare` router. For an authorized CLI update, confirm the CLI-only option in local help and verify the version afterward. Check scope and authorization before any forced overwrite. Bare `upgrade`, `upgrade --skill` and `update skillshare` are unsuitable for maintaining this router. Review useful upstream changes separately.
 
-After sync, every target must contain the same 27 shared skill trees. Where installed by Grok, additionally preserve these local-only skills under its merge target: `help`, `imagine`, and `create-skill`; never collect or sync them into this source.
+After sync, verify the managed trees against the current source inventory. Preserve all Grok-local skills in the merge target. Do not collect them into the shared source.
 
 Grok-local skills are outside this repository. Never collect them into the central source or include them in public commits.
 

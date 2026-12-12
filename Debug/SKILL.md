@@ -9,11 +9,11 @@ Build the feedback loop before changing the implementation. A diagnosis request 
 
 ## Authority and live state
 
-1. Read AGENTS.md and use Docs/INDEX.md to locate the subsystem rules.
-2. Read Docs/rules/unitymcp.md before Unity Editor tooling and the relevant testing or subsystem authority. Use the installed official unity-cli skill for command/API mechanics; this skill owns diagnosis and project constraints.
-3. Start from live Console, loaded Scene, and the relevant object's state, including inactive hierarchy checks where needed. Follow Docs/rules/unitymcp.md: verified official CLI commands first, community MCP for project-verified specialist flows or fallback. Discover the live schema and pass the actual project path; do not treat a lookup miss as proof of absence.
+1. Follow the current project instructions. Use `Docs/INDEX.md` when the relevant owner is unclear.
+2. Start from the failing command, artifact or behavior. For Unity Editor work, follow Docs/rules/unitymcp.md and use the installed plugin index for current APIs.
+3. For Unity runtime or Scene issues, inspect the live Console, loaded Scene and relevant state, including inactive objects when needed. Verify the actual project, tool schema and inner results. Use the verified CLI first, then MCP for specialized workflows or confirmed gaps. A lookup miss alone cannot establish absence.
 4. Use LastUnityError.txt only when live Unity evidence is unavailable or insufficient. Treat it as stale until corroborated.
-5. Inspect recent diffs and two or three working examples before proposing a pattern change.
+5. Inspect recent changes and the closest working reference for the suspected failure.
 
 ## Root-cause loop
 
@@ -33,7 +33,7 @@ When a fix is explicitly requested:
 
 - Patch the narrowest source of truth.
 - Preserve unrelated working-tree changes.
-- Reuse existing services, registries, Scene or Prefab ownership, and project tooling.
+- Reuse existing services, registries, UXML/USS or Scene/Prefab ownership, and project tooling.
 - Use GameLogger for durable diagnostics and remove temporary instrumentation before handoff.
 - Do not introduce new dependencies or broad cleanup without approval.
 - Do not use dotnet build as Unity compilation authority.

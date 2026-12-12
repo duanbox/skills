@@ -9,22 +9,21 @@ Create a closed-loop implementation contract for an explicitly planning-only req
 
 ## Authority and discovery
 
-1. Read AGENTS.md, then use Docs/INDEX.md to locate the relevant subsystem authority.
-2. Read only the rules, systemspec, Knowledge, pipeline, and acceptance documents required by the task.
-3. For TMP, combat, art/assets, UI, testing, or Unity MCP work, honor the special required reads in AGENTS.md.
-4. Inspect two or three similar implementations before proposing a new pattern.
+1. Follow the current project instructions. Use `Docs/INDEX.md` when the relevant owner is unclear.
+2. Read the affected specification and any project-required domain rules.
+3. Compare the proposal with the closest accepted implementation. Check more examples when the evidence conflicts.
 5. Surface conflicts between code, serialized data, and documentation. Do not invent a blended contract.
 
 ## Planning workflow
 
 1. State the objective and observable user outcome.
 2. Record assumptions and ask only questions whose answers materially change the result.
-3. Define allowed files, forbidden files, affected systems, and whether Scene, Prefab, CSV, asset, or story files are involved.
+3. Define allowed files, forbidden files, affected systems, and whether UXML, USS, Scene, Prefab, CSV, asset, or story files are involved.
 4. Map dependencies and implementation order. Prefer vertical, independently verifiable slices.
 5. Apply the minimal-correct ladder: reuse platform behavior, installed dependencies, shared project primitives, and existing services before proposing new code.
 6. Identify docs that must change only when implemented behavior changes. Do not create a new Docs file unless the AGENTS.md nearest-doc test is satisfied.
 7. Define verification before implementation, including exact commands or editor actions and required evidence.
-8. If the change exceeds five files or crosses systems, add an explicit scope checkpoint before execution.
+8. Flag any material change in scope, risk or acceptance criteria before implementation.
 
 ## Required plan output
 

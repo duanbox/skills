@@ -9,7 +9,7 @@ Use this skill as a router and execution guardrail. Do not treat distributed ski
 
 ## Authority Order
 
-1. Read `AGENTS.md` and `Docs/INDEX.md`.
+1. Follow the current project instructions. Use `Docs/INDEX.md` when the relevant owner is unclear.
 2. Read only the routed authority documents for the task:
    - code ownership, namespaces, dependencies: `Docs/rules/rules_code_structure.md`
    - folders and asset placement: `Docs/rules/rules_structure.md`
@@ -18,7 +18,7 @@ Use this skill as a router and execution guardrail. Do not treat distributed ski
    - UI architecture: `Docs/rules/rules_ui.md` and `Docs/Pipeline/ui-vibe-coding-pipeline.md`
    - testing and acceptance: `Docs/rules/rules_testing.md` and `Docs/rules/rules_test_acceptance_matrix.md`
    - domain behavior: the matching file under `Docs/systemspec/`
-3. Inspect two or three current implementations in the affected module before proposing a pattern.
+3. Check the closest implementation and the consumers of the affected contract.
 4. When docs, code, Scene/Prefab data, or serialized data disagree, surface the conflict and follow the most specific authority. Do not average them into a new architecture.
 
 ## Workflow
@@ -28,8 +28,8 @@ Use this skill as a router and execution guardrail. Do not treat distributed ski
 3. Walk the minimal-correct ladder: reuse the platform, installed dependency, existing service/interface, or current project pattern before adding code.
 4. Keep dependencies explicit. Resolve `ServiceLocator` only at registration, bootstrap, `*Dependencies.cs`, initialization, or test-composition boundaries; cache or inject dependencies for runtime business methods.
 5. Keep gameplay state and rules in C# system layers. Keep UI, animation, Naninovel, and VFX as presentation or orchestration layers.
-6. Preserve Scene/Prefab and serialized-data authority where the subsystem requires it. Do not add runtime normalization to conceal broken authoring data.
-7. If the change crosses systems or exceeds five files, restate scope before editing.
+6. Preserve UXML/USS, Scene/Prefab and serialized-data authority where the subsystem requires it. Do not add runtime normalization to conceal broken authoring data.
+7. Flag material changes to approved scope or risk.
 
 ## Root-Cause Guardrail
 
@@ -37,7 +37,7 @@ For bugs, establish the observable failure before changing architecture. Capture
 
 ## Verification
 
-- Apply the current AGENTS.md lane: escalated work runs `Tools/venv/Scripts/python.exe Tools/lint/check_project_rules.py`; FAST gets only its scoped checks and does not load this skill as an extra gate.
+- Apply AGENTS.md §9 to the changed artifacts. Include the project rule scan for code, data, contract and checker changes.
 - For Unity API/tool mechanics, use the relevant installed official Unity skill and Docs/rules/unitymcp.md. Compile-relevant C# gets one compile request through the selected verified CLI or MCP transport, terminal status, and Console; do not trigger both.
 - Use the smallest intent-protecting flow or focused test when behavior, serialization, services, async timing, resources, or scene flow changes; TestRunner is not automatic.
 - For low-risk mechanical changes, report `Skipped / low-risk mechanical change` and name the replacement checks.

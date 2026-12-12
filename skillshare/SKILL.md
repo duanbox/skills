@@ -11,7 +11,7 @@ Treat the configured Skillshare source as authority and target directories as di
 
 1. Detect project mode from `.skillshare/config.yaml`; otherwise use global mode. Use `-p` or `-g` when ambiguity matters.
 2. Inspect configuration, source Git state, target modes, include/exclude filters, and extras mappings before mutation.
-3. Prefer structured, non-interactive commands such as `--json`, `--dry-run`, `--force`, `--yes`, or explicit selectors when the command supports them.
+3. Prefer explicit selectors, `--json` and `--dry-run` where supported. Use `--force` or `--yes` only for an explicitly authorized action after checking its scope and effects.
 4. Run `skillshare <command> --help` before an unfamiliar operation instead of guessing flags or relying on copied recipes.
 
 For EndGods, the shared source is `C:\Users\duanb\AppData\Roaming\skillshare\skills`. Edit that source, never `.codex/skills`, `.claude/skills`, or another target copy. Project rules and workflows are separate extras under the configured extras source.
@@ -41,7 +41,7 @@ Interpret target mode before treating differences as damage. In EndGods, Grok us
 
 ## Updating Skillshare Itself
 
-- The CLI binary and this project-owned thin router are separate assets. For routine CLI upgrades, run `skillshare upgrade --cli --force`, then verify `skillshare version` and re-read the affected command help.
+- For an authorized CLI upgrade, verify the CLI-only option in the installed help and check the resulting version. Confirm any destructive override separately. Preserve this project-owned router.
 - Do not run bare `skillshare upgrade` or `skillshare upgrade --skill` against the EndGods global source: both can replace this thin router with the built-in upstream skill.
 - Do not use `skillshare update skillshare` as a substitute; tracked-skill updates and the built-in upgrade path have different ownership semantics.
 - When an upstream skill adds a useful mechanism, inspect its release separately, apply only the needed delta to this source, then run quick validation, sync, status, doctor, and diff before committing and pushing the central source.

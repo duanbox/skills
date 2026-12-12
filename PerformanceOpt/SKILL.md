@@ -9,7 +9,7 @@ Measure first. A request to analyze or profile is read-only; edit code or projec
 
 ## Authority and benchmark contract
 
-1. Read AGENTS.md, Docs/INDEX.md, Docs/Knowledge/performance_baseline.md, and the relevant subsystem rules.
+1. Use the performance baseline and the affected subsystem contract. Look up unfamiliar owners in Docs/INDEX.md.
 2. Read Docs/rules/unitymcp.md for Editor validation and Docs/rules/rules_testing.md when tests are involved. Use installed official Unity skills for the affected API/tool mechanics; retain this skill's measurement and EndGods evidence contract.
 3. Define target platform and hardware, Unity Editor versus player build, scene or save, exact reproduction route, quality settings, warm-up, sample duration, and target budget.
 4. Record existing profiler captures, player logs, screenshots, or benchmark numbers. Keep confidence low when evidence is thin.
@@ -40,7 +40,7 @@ When optimization is explicitly requested:
 ## Verification
 
 - Capture before and after metrics on the same route and target.
-- Run the project rule scan.
+- For implementation changes, run the checks required by AGENTS.md §9. Keep read-only profiling scoped to comparable measurements.
 - For compile-relevant C# changes, follow AGENTS.md and Docs/rules/unitymcp.md: one compile request via the selected verified CLI or MCP transport, its terminal status, then current Console. Never compile through both transports.
 - Run the smallest focused behavior or performance regression check required by the change.
 - Verify no new memory growth, visual regression, loading failure, or gameplay change.

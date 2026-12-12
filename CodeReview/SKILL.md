@@ -1,11 +1,11 @@
 ---
 name: CodeReview
-description: Review EndGods changes without editing them. Use when the user asks for a bounded code, diff, PR, change-assessment, or merge-readiness review, or explicitly requests a full, deep, or comprehensive implementation review.
+description: Assess a scoped EndGods change, diff, pull request or merge decision. Use DEEP only for explicit comprehensive review. Review alone grants no write permission.
 ---
 
 # Code Review
 
-Review is read-only by default. Do not edit code, update documentation, stage changes, or auto-fix findings unless the user explicitly requests a separate implementation pass.
+Review is read-only by default. When the current request also authorizes fixes, implement and verify those fixes within scope. Keep staging and publication subject to their own authorization.
 
 ## Select review depth
 
@@ -16,10 +16,10 @@ Review is read-only by default. Do not edit code, update documentation, stage ch
 
 ## Establish scope
 
-1. Read AGENTS.md and route through Docs/INDEX.md.
+1. Follow the current project instructions. Use `Docs/INDEX.md` when the relevant owner is unclear.
 2. Identify the requested files, feature, card, commit range, or working-tree diff.
 3. Preserve unrelated dirty changes and do not switch revisions in the active checkout.
-4. Read the relevant subsystem authority and two or three nearby usages or call sites.
+4. Inspect the relevant contract and the call sites that establish the impact.
 5. For UI, assets, TMP, combat, testing, and Unity MCP changes, read the special authority named by AGENTS.md.
 
 ## Review order

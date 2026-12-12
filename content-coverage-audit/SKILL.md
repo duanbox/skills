@@ -9,10 +9,10 @@ Audit read-only. Do not repair implementation, generate content, promote assets,
 
 ## Authority router
 
-1. Read `AGENTS.md`, then use `Docs/INDEX.md` to locate the current authority for every content area in scope.
+1. Identify the authority for each scoped area. Use the project index when needed.
 2. For the D1-D10 demo, use `Docs/Todo/demo/demo_content_systems_plan.md` as the plan authority and load the matching systemspecs, SOPs, rules, and acceptance matrices.
 3. For time, tasks, and POIs, include `Docs/systemspec/time_system.md` and `Docs/systemspec/task_time_poi_design.md` where applicable.
-4. Inspect real CSV rows and IDs, imported database assets, `.nani` scenarios, Commands, C# owners, Scene/Prefab references, art/audio/video assets, and current tests or screenshots.
+4. Trace each unit through the applicable source IDs, import, scripts, bindings, runtime entry and supporting evidence. Record any unverified links.
 5. Treat TODO text, candidate designs, unpromoted assets, generated stubs, and filenames as claims to verify, not proof of playable content.
 
 ## Coverage unit
