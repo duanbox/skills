@@ -11,16 +11,16 @@ Use one bounded mode at a time: `ANALYZE`, `GENERATE`, or `MANAGE`.
 
 1. Require a configured Google Stitch MCP server and discover its actual tool namespace from the current session.
 2. Resolve only the logical operations needed for the selected mode, such as project, screen, generation, variant, or design-system calls.
-3. If a required operation is unavailable, stop and name it. Do not use raw service endpoints, inspect credential files, or embed secrets.
+3. If an operation is unavailable, identify the blocked part and finish independent authorized work. Do not use raw service endpoints, inspect credential files or expose secrets.
 4. Resolve the project and exact screens from supplied IDs or the exposed list/get operations before acting.
 
 ## Preserve EndGods authority
 
 For EndGods, every Stitch result is upstream exploration only:
 
-- Do not create or modify Pencil `.pen` files, Unity Scenes or Prefabs, generators, runtime UI code, `UIDataAsset`, production bitmaps, or asset manifests.
+- Do not create or modify Pencil `.pen` files, UXML, USS, Unity Scenes or Prefabs, generators, runtime UI code, `UIDataAsset`, production bitmaps, or asset manifests.
 - Do not use generated HTML as production Unity implementation.
-- Do not override `AGENTS.md`, `DESIGN.md`, the UI pipeline, asset rules, or Scene/Prefab serialization.
+- Do not override `AGENTS.md`, `DESIGN.md`, the UI pipeline, asset rules, or authored layout and serialization.
 - Label outputs `Upstream design exploration - not Unity acceptance evidence`.
 - Final visual acceptance still requires the owning Unity workflow and a real Scene/GameView screenshot.
 

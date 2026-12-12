@@ -2,7 +2,11 @@
 
 Sources reviewed on 2026-10-11. These are optional references, not upstream originals of the project-owned `ui-ux` skill or additional execution requirements. Choose, adapt, combine, or skip ideas according to the player's task, approved visual direction, and available evidence. There is no requirement to read every source or run its workflow.
 
-## Unity Official uGUI
+## Existing uGUI consumers only
+
+For UI Toolkit, use the component catalog and the owning UXML/USS. The two uGUI references below apply to an existing Canvas flow or its legacy side during migration.
+
+### Unity Official uGUI
 
 - [Official Unity plugin](https://github.com/Unity-Technologies/unity-agent-plugin)
 - [ui-ugui skill](https://github.com/Unity-Technologies/unity-agent-plugin/blob/main/skills/ui-ugui/SKILL.md)
@@ -14,7 +18,7 @@ Useful ideas for layout diagnosis include identifying whether a parent LayoutGro
 
 Its general examples need context. EndGods painterly geometry and authored pools may call for different choices than its sample layouts or list population. A ScrollView need not always use the sample Mask + Image hierarchy: [RectMask2D](https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/script-RectMask2D.html) is another documented clipping option. The [ScrollRect manual](https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/script-ScrollRect.html) explains the actual component contract.
 
-## Community uGUI Authoring
+### Community uGUI Authoring
 
 - [unity-ugui-authoring](https://github.com/german-krasnikov/unity-biome-mcp/blob/master/unity-plugin/ClientSkills/skills/unity-ugui-authoring/SKILL.md)
 

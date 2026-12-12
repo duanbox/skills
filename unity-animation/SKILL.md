@@ -9,7 +9,7 @@ Use the installed source and current project patterns as authority. The current 
 
 ## Required Routing
 
-- Read `Docs/rules/rules_tech_stack.md` and two or three nearby animation implementations.
+- Check the relevant tech-stack rules. Compare a matching implementation when ownership, cancellation or API behavior is unclear.
 - For UI motion, also read `Docs/Pipeline/ui-vibe-coding-pipeline.md` and the affected UI brief.
 - For text effects, read `Docs/Knowledge/textanimator.md`; Naninovel text tags are not DOTween effects.
 - For feedback/juice, inspect the existing MMFeedbacks pattern before adding a parallel DOTween effect.
@@ -19,7 +19,7 @@ Use the installed source and current project patterns as authority. The current 
 ## Workflow
 
 1. Define the animation owner, target, start/end state, time-scale policy, replay/re-entry behavior, cancellation owner, and cleanup point.
-2. Preserve Scene/Prefab-authored static geometry. Animate state transitions; do not use tweens to normalize broken authoring data.
+2. Preserve UXML/USS layout and any remaining authored uGUI geometry. Animate state transitions; do not use tweens to normalize broken authoring data.
 3. Kill or complete the previous owned tween before replacing it. Avoid multiple Sequences fighting over the same target.
 4. Bind lifetime with `SetLink` or explicit lifecycle cleanup as appropriate. Do not rely on SafeMode to hide destroyed-target bugs.
 5. If a tween must replay after completion, choose and document `SetAutoKill(false)` plus rewind/restart semantics; otherwise discard stale handles after kill.

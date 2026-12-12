@@ -1,4 +1,4 @@
-﻿interface:
+interface:
   display_name: "Game UI Designer"
   short_description: "EndGods UI art direction, polish, and player experience"
   default_prompt: "Use $game-ui-designer to refine EndGods UI art direction and visible details using the agreed reference sources, or resolve hierarchy, navigation, feedback, and player-visible states. Preserve approved visual authority; do not restart design for an approved implementation."

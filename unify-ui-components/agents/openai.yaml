@@ -1,4 +1,4 @@
 interface:
   display_name: "Unify UI Components"
   short_description: "Choose ownership for shared EndGods UI families"
-  default_prompt: "Use $unify-ui-components to audit a UI family with at least two concrete EndGods consumers and choose its ownership model; add a contact sheet or formal screenshot matrix only when explicitly requested, implementing, or signing off."
+  default_prompt: "Use $unify-ui-components to compare at least two EndGods consumers and identify which styles, templates or behavior can be shared. Preserve local geometry and report evidence gaps."
