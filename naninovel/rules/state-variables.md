@@ -1,6 +1,6 @@
 ---
 name: state-variables
-description: Naninovel 状态管理（IStateManager）与自定义变量（ICustomVariableManager）完整 API
+description: Naninovel 状态管理（IStateManager）与自定义变量（ICustomVariableManager）使用边界
 metadata:
   tags: naninovel, state, save-load, custom-variables, persistence
 ---
@@ -18,9 +18,9 @@ metadata:
 |---------|---------|------|
 | **GameState** | 每个存档槽独立 | 当前场景、角色位置、脚本进度 |
 | **GlobalState** | 单一全局文件 | 跨存档持久，如"已读文本"记录、`g_` 变量 |
-| **SettingsState** | Saves 目录外 | 用户设置，可手动编辑（分辨率、音量等） |
+| **SettingsState** | 设置槽的 JSON 文件，路径由存档实现决定 | 用户设置，可手动编辑（分辨率、音量等） |
 
-存储格式：默认 `.nson`（JSON 二进制），可配置为 `.json` 明文。
+Naninovel 自身的状态格式取决于对应槽位实现。项目玩法存档保留现有 ES3 与检查点路径，参照 `SaveCheckpointCommand.cs` 与 `ShowGameTitleCommand.cs`。
 
 ---
 
@@ -43,7 +43,7 @@ await stateManager.LoadGame("Slot001");
 await stateManager.QuickSave();
 await stateManager.QuickLoad();
 
-// 重置引擎状态（从 VN 模式返回游戏世界时使用）
+// 仅在标题或新游戏等确需重置引擎的路径调用，普通剧情退出由桥接层清理
 await stateManager.ResetState();
 ```
 
@@ -129,14 +129,14 @@ var mySettings = stateManager.SettingsState.GetState<MySettings>();
 
 ## 四、ICustomVariableManager — 自定义变量
 
-### 变量命名规则（与 CLAUDE.md §5 一致）
+### 变量命名与存档范围
 
 | 命名规则 | 存档类型 | 示例 |
 |---------|---------|------|
 | 无 `g_` 前缀 | **GameSave**（每存档槽）| `score`、`PlayerName`、`currentRoute` |
 | `g_` 或 `G_` 前缀 | **GlobalSave**（跨存档）| `g_FinishedMainRoute`、`G_TotalRuns` |
 
-变量名只能包含字母、数字和下划线，且以字母开头，**不区分大小写**。
+变量名只能包含字母、数字和下划线，且以字母开头，保留注册时的准确大小写。前缀识别与完整键匹配不同，默认作用域查当前配置。
 
 ### 获取服务
 
@@ -147,16 +147,7 @@ var vars = Engine.GetService<ICustomVariableManager>();
 ### 读取变量
 
 ```csharp
-// 读取为 CustomVariableValue（含类型信息）
-var value = vars.GetVariableValue("score");
-if (value != null)
-{
-    float numVal = value.Number;
-    string strVal = value.String;
-    bool boolVal = value.Boolean;
-}
-
-// 类型化读取（更安全）
+// CustomVariableValue 是值类型。变量可能缺失时先做类型化读取。
 if (vars.TryGetVariableValue<float>("score", out var score))
 {
     GameLogger.Log("State", $"当前分数：{score}");
@@ -187,9 +178,8 @@ vars.SetVariableValue("PlayerName", new("Felix"));
 vars.SetVariableValue("g_Cleared", new(true));
 
 // 类型化设置
-vars.TryGetVariableValue<float>("score", out var current);
-current += 10f;
-vars.TrySetVariableValue("score", current);
+if (vars.TryGetVariableValue<float>("score", out var current))
+    vars.SetVariableValue("score", new(current + 10f));
 ```
 
 ### 变量类型（由首次赋值决定）
@@ -247,9 +237,9 @@ Archibald: 你好，{PlayerName}！
 C# 代码需要读写的变量名，在 `GameConstants.cs` 中定义常量：
 
 ```csharp
-// Assets/Game/Scripts/Core/Constants/GameConstants.cs
-public const string VAR_LAST_BATTLE_VICTORY = "lastBattleVictory";
-public const string VAR_LAST_ITEM_USED      = "lastItemUsed";
+// 命名示意。先核实已有变量和常量，保留已发布存档键。
+public const string VAR_LAST_BATTLE_VICTORY = "sys_lastBattleVictory";
+public const string VAR_LAST_ITEM_USED      = "sys_lastItemUsed";
 ```
 
 仅 C# 代码中使用的变量才需要在此注册。纯脚本内部变量（如对话选择分支变量）只需在 Naninovel 配置面板注册即可。
@@ -261,7 +251,7 @@ public const string VAR_LAST_ITEM_USED      = "lastItemUsed";
 | 无前缀 | GameSave（存档槽） | `p02_mineIntel` | 游戏进度、剧情分支 |
 | `g_` / `G_` | GlobalSave（跨存档） | `g_finishedPrologue` | 成就、解锁、累计统计 |
 
-命名使用 **camelCase**，只能包含拉丁字母、数字、下划线，以字母开头，不区分大小写。
+命名使用 **camelCase**，只能包含拉丁字母、数字、下划线，以字母开头，按注册的大小写准确访问。
 
 ### 6.4 变量命名分层（必须遵守）
 
@@ -277,13 +267,13 @@ public const string VAR_LAST_ITEM_USED      = "lastItemUsed";
 
 **规则**：
 1. 纯分支跳转用 `goto`，不创建变量
-2. 只有**跨脚本读取**或**C# 系统读取**时才创建变量
+2. 仅在后续剧情或系统确实需要读取状态时创建变量
 3. 一个 NPC 的状态变量超过 3 个时，考虑后续归入阵营声望系统
 4. NPC 信任度/态度用 `npc_` 前缀变量，后续迁移到声望系统时统一替换
 
 **后续规划**：NPC 状态变量（`npc_` 前缀）将在阵营声望系统实现后迁移至该系统统一管理，届时脚本侧改用 ExpressionFunction 查询（如 `NpcReputation("HouYing")`）
 
-### 6.4 安全赋值运算符 `?=`
+### 安全赋值运算符 `?=`
 
 ```nani
 ; 仅在变量不存在时赋值，避免覆盖已有存档数据
@@ -295,14 +285,14 @@ public const string VAR_LAST_ITEM_USED      = "lastItemUsed";
 
 ### 6.5 何时需要变量 vs 只用 goto
 
-**不需要变量**：纯脚本内部的分支跳转（`@choice ... goto:.Label`），选了就跳走，后续不再读取。
+**不需要变量**：纯脚本内部的分支跳转（`@choice ... goto:#Label`），选了就跳走，后续不再读取。
 
 **需要变量**：
 - **跨脚本读取**：A 脚本设置，B 脚本用 `@if` 判断
 - **影响后续对话内容**：同一脚本的后续段落根据此值分支
 - **C# 系统需要读写**：如战斗结果、地图标签
 
-### 6.6 当前变量清单
+### 6.6 变量示例（历史快照）
 
 #### 系统变量（C# 命令设置）
 
@@ -310,7 +300,7 @@ public const string VAR_LAST_ITEM_USED      = "lastItemUsed";
 |--------|------|--------|------|
 | `lastBattleVictory` | boolean | `@startBattle` | 战斗胜负结果 |
 | `lastItemUsed` | boolean | `@requireItem` | 道具使用结果 |
-| `lastSkillSuccess` | boolean | `@useCompanionSkill` | 技能使用结果 |
+| `sys_lastSkillSuccess` | boolean | `@useCompanionSkill` | 技能使用结果 |
 | `current_env_tags` | string | MapManager | 当前地图环境标签 |
 
 #### 序章变量
@@ -322,7 +312,7 @@ public const string VAR_LAST_ITEM_USED      = "lastItemUsed";
 | `hiddenLore` | boolean | `false` | P04_Awakening | 后续章节 | 隐藏剧情解锁 |
 | `prologueComplete` | boolean | `false` | P02_Market(回访) | 后续章节 | 序章完成标志 |
 
-> **维护要求**：添加新变量时，先确认是否真正需要跨脚本/跨系统读取。纯分支跳转用 `goto` 即可，不要创建变量。需要变量时，同步更新此清单和 Naninovel 配置面板。
+> 新变量先判断是否需跨脚本或系统持久化。纯分支跳转可用 `goto`。以当前变量配置、相关命令和存档合同为准，验证重复进入及读档后的值。
 
 ---
 
@@ -353,7 +343,7 @@ vars.SetVariableValue("combatPhase", new(2));
 
 ### C# 系统状态（复杂对象）
 
-对于 `List<>` / 自定义类等复杂数据，不要用 `ICustomVariableManager`，
+对于 Naninovel 自己持有的 `List<>` / 自定义类等复杂数据，不要用 `ICustomVariableManager`，
 改用 `IStateManager` 的序列化任务（见第三节）。
 
 ---
@@ -376,27 +366,21 @@ Engine.GetService<ICustomVariableManager>()
 ### 首次游戏检测
 
 ```nani
-@set g_FirstLaunch?=true   ; 仅首次设置
+; 仅首次设置
+@set g_FirstLaunch?=true
 
 @if g_FirstLaunch
     ; 显示新手引导
-    @goto #Tutorial
     @set g_FirstLaunch=false
+    @goto #Tutorial
 ```
 
 ---
 
-## 九、提交前检查
+## Variables and Repeat Entry
 
-```
-状态管理：
-- [ ] 复杂数据（List/自定义类）用 IStateManager 序列化任务
-- [ ] OnEnable 订阅，OnDisable 取消订阅序列化任务
-- [ ] ResetState() 在从 VN 返回游戏时调用
-
-自定义变量：
-- [ ] 全局数据加 g_ 前缀
-- [ ] 存档内数据不加 g_ 前缀
-- [ ] TryGetVariableValue<T> 做安全读取
-- [ ] 变量类型由首次赋值决定，保持一致
-```
+- `@set` evaluates the right-hand side. Persist a string as `@set foo="bar"`; `@set foo=bar` reads variable `bar`.
+- Before `+=`, `-=`, `++`, or `--`, define the variable with a numeric initial value in `CustomVariablesConfiguration.asset`.
+- Design explicit one-time variables for first conversation, reward claimed, POI visited, or chapter grant. Re-entering a script must not duplicate rewards or rewrite irreversible state.
+- Do not use `@modifyFavor` for a non-companion NPC. Use scoped narrative variables or the owning reputation system.
+- Any variable or Command that affects gameplay progression requires save/load and repeat-entry verification.

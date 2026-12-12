@@ -9,11 +9,11 @@ Narrative consultation and drafting are read-only unless the user explicitly ask
 
 ## Authority and context
 
-1. Read AGENTS.md and Docs/INDEX.md.
+1. Follow AGENTS.md. Use Docs/INDEX.md only when the owner is unclear.
 2. Read Docs/Knowledge/story_style_guide.md.
 3. Read Docs/Knowledge/naninovel.md before producing or editing nani content. Read Docs/Knowledge/naninovel_script_management.md only when its proposed tooling is relevant, and treat it as a candidate design unless the current implementation proves otherwise.
 4. Read the nearest story, demo, character, location, quest, or systemspec authority for the requested scene.
-5. Inspect two or three neighboring nani scenarios and confirm character IDs, appearances, variables, labels, and custom commands already used by the project.
+5. Check the target and relevant neighboring scenarios for voice, character IDs, appearances, variables, labels and custom commands.
 
 ## Writing contract
 
@@ -21,7 +21,7 @@ Narrative consultation and drafting are read-only unless the user explicitly ask
 - Do not invent gameplay systems, commands, variables, assets, character IDs, or branch consequences to fill space.
 - Keep free actions and progression rules consistent with their systemspec.
 - Separate narrative intent from technical handoff when a new command or runtime behavior would be required.
-- Route video or Seedance planning to storyboard-to-seedance.
+- Use storyboard-to-seedance for requested nine-shot production boards or traceable Seedance packages. For general video planning follow the project video rules.
 - Route story-system C# implementation to the relevant systemspec and architecture workflow.
 - Route cross-source canon and chronology audits to `narrative-consistency-review`.
 - Route existing choice, consequence, and branch-contract audits to `interactive-narrative-review`.

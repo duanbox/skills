@@ -9,7 +9,7 @@ This skill owns system-layer gameplay outside Naninovel presentation. Use the `n
 
 ## Authority Router
 
-Read `AGENTS.md` and `Docs/INDEX.md`, then load only the matching authorities:
+Follow `AGENTS.md`. Use `Docs/INDEX.md` only to locate unknown owners. Select the applicable contracts below.
 
 | Area | Primary authority |
 |---|---|
@@ -34,26 +34,16 @@ When these sources disagree with an old plan or copied rule, follow the current 
 - Normalize legacy, empty, or unknown saved IDs through the documented compatibility path; do not silently send the player to a deprecated start node.
 - Wait for Naninovel through its real player/service state and explicit completion contract. Do not add timing delays or polling retries to guess when story playback ended.
 
-## Map and Story Contract
-
-1. A map/town/dungeon event script describes the event at that location.
-2. Script completion returns control to the owning gameplay system.
-3. Region and node progression is driven by system state and project Commands, not a long chain of cross-region `@goto` calls.
-4. Entry scripts initialize or present the current location; they do not secretly orchestrate the whole mainline.
-5. Changes to story-triggered state must be checked for repeat entry, one-time rewards, save/load, and continue-game behavior.
-6. For multi-day, demo, mainline, or playable-closure work, keep a route ledger before implementation:
-   `DaySlot / entry point / ActionType / output flag or Quest / save checkpoint / Continue expectation / player-visible signal / minimum verification`.
-   Fix only the first failing ledger row unless the user expands scope.
-7. Time-advancing POIs are one contract, not separate UI and time tasks. Define the available-time marker, blocked-time Toast, completed-state priority, repeat-click behavior, single input dispatch path, success checkpoint, and Continue restore expectation together.
+For map, town, dungeon, progression or Continue work, use the [story and state handoff](references/story-handoff.md). Apply its checkpoint ledger to multi-day or playable-closure work. Keep a single-row request bounded.
 
 ## Workflow
 
 1. Define the player-visible failure or required behavior and its pass/fail signal.
 2. Inspect live Unity state first only when runtime or Scene risk enters scope: active/inactive objects, serialized references, registered services, current state, and Console. Otherwise start from the relevant authority, code, or data and do not open Unity merely to satisfy this skill.
 3. Inspect the relevant C# path, database/CSV/SO data, and only then the `.nani` script or Command syntax when those layers are in scope.
-4. Read two or three current usages before modifying an interface, state field, node type, or bridge.
+4. Trace the callers and consumers affected by interface, state, node or bridge changes.
 5. Use `Tools/Game/Unified Data Importer` for CSV-to-ScriptableObject changes; do not create a side importer.
-6. Keep the change surgical. If it crosses systems or exceeds five files, restate scope and verification before continuing.
+6. Reassess scope and verification when the affected contracts or risks change.
 7. When the task is a long playable route, use the route ledger as the work queue. After each blocking fix, restore from the nearest proven checkpoint and rerun the affected row before advancing to the next row.
 8. For checkpoint or Continue work, verify the saved slice, the loaded gameplay mode, the restored location/time, and the first visible screen. Do not treat "load completed" as enough.
 

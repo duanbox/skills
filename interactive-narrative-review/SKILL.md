@@ -9,9 +9,9 @@ Review read-only. Trace existing contracts; do not create branches, state, dialo
 
 ## Authority router
 
-1. Read `AGENTS.md` and `Docs/INDEX.md`.
+1. Follow AGENTS.md. Use Docs/INDEX.md only when the owner is unclear.
 2. Use `Docs/Knowledge/story_style_guide.md` for choice wording, immediate feedback, and textual QA.
-3. Inspect the target plus two or three neighboring `.nani` scenarios.
+3. Trace the choice, the conditions that enable it and the reachable outcomes affected by it.
 4. Use `Docs/Knowledge/naninovel.md`, `Docs/systemspec/story_commands.md`, and concrete C# implementations for variables, conditions, and Commands.
 5. Load only affected system authorities: time, save, quest, progression, map, town, dungeon, inventory, affinity, empress, or scheduler.
 6. For time-sensitive choices, read the whitelist and progression sections in `Docs/systemspec/time_system.md`. For visible entry or exit behavior, read the applicable acceptance matrix.

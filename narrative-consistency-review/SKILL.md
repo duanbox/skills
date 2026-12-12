@@ -9,12 +9,12 @@ Review read-only. Do not edit files, invent canon, or auto-fix findings.
 
 ## Authority router
 
-1. Read `AGENTS.md`, then use `Docs/INDEX.md` to locate current authorities.
+1. Follow AGENTS.md. Use Docs/INDEX.md only when the owner is unclear.
 2. Use `Docs/BackGround/story.md` and `Docs/BackGround/character.md` for canon and character facts.
 3. Use `Docs/Knowledge/story_style_guide.md` and its listed anchor scenarios for voice and textual style.
 4. For chronology and progression, read the nearest current story or demo plan, affected systemspec, real data, and target scenarios.
 5. For narrative variables and Commands, inspect `Docs/Knowledge/naninovel.md`, `Docs/systemspec/story_commands.md`, `CustomVariablesConfiguration.asset`, and the concrete C# Command implementation.
-6. Inspect the target plus two or three neighboring `.nani` scenarios. Treat `Docs/Knowledge/naninovel_script_management.md` as a candidate design unless current implementation proves otherwise.
+6. Inspect the scenarios that establish both sides of the disputed claim. Treat `Docs/Knowledge/naninovel_script_management.md` as a proposal until verified in the implementation.
 
 When sources disagree, follow the most specific current authority and report the losing source as stale or conflicting. Return `INCONCLUSIVE` when authority cannot be established.
 

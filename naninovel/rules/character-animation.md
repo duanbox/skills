@@ -55,9 +55,9 @@ metadata:
 @shake XiHe count:3 power:0.6
 
 ; 持续抖动（直到手动停止）
-@shake TongLing count:0 power:0.3 loop!
+@shake TongLing power:0.3 loop!
 ; ... 对话 ...
-@shake TongLing count:0  ; 停止
+@shake TongLing !loop
 ```
 
 **参数**：
