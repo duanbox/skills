@@ -21,7 +21,7 @@ Use the applicable gates, not a generic build ritual:
 - Compile-relevant C#: follow AGENTS.md and Docs/rules/unitymcp.md; verify stable Edit Mode, submit one compile through the selected CLI or MCP transport, inspect the inner result and terminal status, then read Console. Do not trigger both transports or resubmit after a timeout without checking whether it started.
 - Behavior or non-FAST serialized contracts: smallest intent-protecting flow or focused test; code changes alone do not require TestRunner
 - PlayMode tests: detached mode as required by Docs/rules/unitymcp.md
-- Runtime UI: focused PlayMode or flow evidence plus required screenshot
+- Runtime UI: focused PlayMode or flow evidence plus required screenshot. For interruptible changes, follow `Docs/Pipeline/ui-vibe-coding-pipeline.md` §10.2. Verify that a late callback cannot undo the last accepted action. Check focus against the screen's own navigation rules.
 - Data: Unified Data Importer, headers, generated assets, dependent load paths, and Console
 - Story: Naninovel import, identifiers, variables, commands, focused flow when runtime behavior changed
 - Low-risk mechanical changes: use the replacement checks required by AGENTS.md and report the permitted test skip explicitly; recompile only when the changed file type or risk requires it
@@ -34,7 +34,7 @@ For major Unity or package migration signoff, apply the [migration gate](referen
 - Do not infer full success from a partial test, lint pass, prompt generation, previous run, or another agent's claim.
 - Read complete outputs, exit codes, failure counts, screenshots, and Console state.
 - Reuse checks tied to the same relevant revision, inputs, environment and state. Rerun affected checks after drift or whenever the acceptance contract requires fresh evidence.
-- A test must protect intent and should fail when the protected rule is broken.
+- A test must protect intent and should fail when the protected rule is broken. For a multi-step handoff, use the owning terms and compare the producer's result with the consumer's actual state. If a panel opens on the wrong quest, the handoff failed even when the quest was accepted. Mark dependent outcomes unverified when their prerequisite is missing.
 - Do not mark missing tools or screenshots as PASS.
 - For a migration signoff, a compile, test, build, or single-event PASS proves only its own gate. If a later continuous run exposes a blocker, revise the earlier overall readiness claim and report the blocker before claiming the migration complete.
 - Keep runtime Console findings, build report findings, and exit-log hints distinct. Label a confirmed stale or unrelated log entry as residual only with its source and time; do not count it as a current runtime warning or silently discard it.

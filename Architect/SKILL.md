@@ -12,14 +12,14 @@ Create a closed-loop implementation contract for an explicitly planning-only req
 1. Follow the current project instructions. Use `Docs/INDEX.md` when the relevant owner is unclear.
 2. Read the affected specification and any project-required domain rules.
 3. Compare the proposal with the closest accepted implementation. Check more examples when the evidence conflicts.
-5. Surface conflicts between code, serialized data, and documentation. Do not invent a blended contract.
+4. Surface conflicts between code, serialized data, and documentation. Do not invent a blended contract.
 
 ## Planning workflow
 
-1. State the objective and observable user outcome.
+1. State the objective and observable user outcome. When a term has multiple meanings in this flow, use the owning spec's qualified names and identify the source of each value. Carry those names into the checks. For example, selected notice ID, accepted quest ID and journal selection can change independently.
 2. Record assumptions and ask only questions whose answers materially change the result.
 3. Define allowed files, forbidden files, affected systems, and whether UXML, USS, Scene, Prefab, CSV, asset, or story files are involved.
-4. Map dependencies and implementation order. Prefer vertical, independently verifiable slices.
+4. Slice a multi-step plan by observable outcomes. For each slice name its entry action, owning change, visible result and smallest check that would catch a wrong result. Link a blocker only when another slice must first supply a specific result. State what unblocks it and leave independent slices parallel. A small change can be one slice.
 5. Apply the minimal-correct ladder: reuse platform behavior, installed dependencies, shared project primitives, and existing services before proposing new code.
 6. Identify docs that must change only when implemented behavior changes. Do not create a new Docs file unless the AGENTS.md nearest-doc test is satisfied.
 7. Define verification before implementation, including exact commands or editor actions and required evidence.
@@ -32,7 +32,7 @@ Create a closed-loop implementation contract for an explicitly planning-only req
 - Assumptions and unresolved conflicts
 - Allowed and forbidden files
 - Existing patterns to reuse
-- Ordered implementation slices with exact file paths
+- Implementation slices with exact file paths, real prerequisites and checks at each handoff
 - Data, service, Scene, Prefab, Naninovel, and importer boundaries where relevant
 - Verification matrix with expected pass signals
 - Required screenshots, Console state, importer output, tests, or other evidence

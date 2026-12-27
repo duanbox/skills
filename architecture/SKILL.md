@@ -23,13 +23,13 @@ Use this skill as a router and execution guardrail. Do not treat distributed ski
 
 ## Workflow
 
-1. Classify the material boundary change: module ownership, dependency direction, service registration or resolution, initialization owner, data source of truth, or cross-system contract.
+1. Classify the material boundary change: module ownership, dependency direction, service registration or resolution, initialization owner, data source of truth, or cross-system contract. When two systems use the same word for different values, trace each qualified term to its existing identifier, writer and reader. Reuse the names from the owning spec. Distinguish a notice selection from a quest transition, for example.
 2. Define scope and the pass/fail signal proportionally to the current AGENTS.md lane. Cross-system or delegated work alone does not enable Tools/ai_eval, receipts, or a full harness; use those only when explicitly requested or required by the owning complex/high-risk/release/independent-QA contract.
 3. Walk the minimal-correct ladder: reuse the platform, installed dependency, existing service/interface, or current project pattern before adding code.
 4. Keep dependencies explicit. Resolve `ServiceLocator` only at registration, bootstrap, `*Dependencies.cs`, initialization, or test-composition boundaries; cache or inject dependencies for runtime business methods.
 5. Keep gameplay state and rules in C# system layers. Keep UI, animation, Naninovel, and VFX as presentation or orchestration layers.
 6. Preserve UXML/USS, Scene/Prefab and serialized-data authority where the subsystem requires it. Do not add runtime normalization to conceal broken authoring data.
-7. Flag material changes to approved scope or risk.
+7. For multi-step work, group changes by observable paths through the affected layers. Check that the consumer sees the intended result before relying on it in a dependent slice. Flag material changes to approved scope or risk.
 
 ## Root-Cause Guardrail
 
